@@ -1,0 +1,27 @@
+// 1. Database Connection
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 2. Prisma Client Generator
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 3. User Model (Login ke liye)
+model User {
+  id       String @id @default(cuid())
+  name    String @unique
+  password String
+}
+
+// 4. Product Model (Dashboard ke liye)
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  price     Float
+  stock     Int
+  image     String?  // <-- Ye nayi line add karein (? matlab ye khali bhi ho sakti hai)
+  createdAt DateTime @default(now())
+}
